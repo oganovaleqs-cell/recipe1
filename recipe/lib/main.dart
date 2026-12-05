@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:recipe/my_app.dart';
 
 void main() {
-  runApp(const MaterialApp());
+  runApp(const MyApp());
 }

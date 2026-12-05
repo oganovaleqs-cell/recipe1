@@ -1,11 +1,20 @@
-# Baghadratomseri havelvats (Flutter)
+Mer repository-n http.get-ov harcum e uxarkum serverin (/recipes hascein) u dnum e 10 vayrkyan timeout, vor ete servery kaxvi, anverj chspasenq։
 
-## Inch en Future-y ev await-y
-**Future**-y arzheq e, vor@ der patrast che ev kstacvi apagayum (orinak` spaseluc kam tvyal berneluc heto): Ayn karogh e avartvel tvyalov kam sxalov:
-**await**-y ogtagorcvum e `async` funkciayi nersum, vorpeszi kod@ spasi minchev `Future`-y avartvi, ev miayn dranits heto sharunaki hajord togh@:
+Heto stugum enq statusCode-y՝ ete 200 chi, uremn mi ban en chi u error enq qcum։
 
-## Inchu e Future-y initState-um, voch te build-um
-`initState`-y ashxatum e miayn mek angam` ekran@ stexcvelis, isk `build`-y karogh e kanchvel shat angamner (orinak` `setState` anelis kam filtr @ntrelis): Ete `Future`-y stexcneq `build`-i mej, amen verakarucman zhamanak nor bernum ksksvi, isk filtr seghmelis cucak@ krkin kbernvi:
+Ete amen inch ok e, serveric ekac response.body-n (vory uxxaki erkar text e) jsonDecode-ov sarqum enq sovorakan Dart-i list։
 
-## Inchpes e ashxatum «Krkin pordzel» kochak@
-Erb bernman zhamanak sxal e linum, ekranin erevum e «Krkin pordzel» kochak@: Ayn seghmelis kanchvum e `_reloadRecipes()` funkciayi mijocov, vor@ `setState`-i mijocov `_recipesFuture`-in norits e veragrum `_repository.fetchRecipes()`: `FutureBuilder`-y tesnum e nor `Future`-y, cuyc e talis bernman spinner-@ ev krkin pordzum e stanal tvyalner@:
+Verjum et listi amen mi tarri vra kanchum enq Recipe.fromJson-y u stanum enq patrast List<Recipe>, vory arden talis enq ekranin vor cuyc ta։
+
+Inchu e petq jsonDecode
+
+Serveric ekac patasxany (response.body) galis e uxxaki vorpes sovorakan String (text)։ Dra mejic menq chenq karox miangamic vercnel recipe.name kam recipe.rating։ jsonDecode-y et texty veracum e haskanali strukturayi (Map u List), vor karoxananq dashterov dimel u sarqel Recipe obyektner։
+
+Inchu e details ejy stanum miayn id-n, voch te amboxj Recipe-n
+
+Vorovhetev glxavor ejum karox e sax tvyalnery chlinen kam hin linen։ Erb details ejy stanum e miayn id-n, inqy arandzin fetchRecipeById(id) harcumov serveric berum e et konkret baghadratomsi amboxj u tarmacvac tvyalnery։ Baci dranic, ayspes aveli harmar e՝ ete hetagayum uzenanq et ejy bacel urish texic kam linkov, menak id-n imanaly heriq e։
+
+Inch sxalner karox en linel, ev ov e dranq cuyc talis ogtatirojy
+
+Karox en linel tarber sxalner՝ orinak internet chlini, servery 10 vayrkyanum chpatasxani (timeout), serveric 200-ic tarber status ga (orinak 404 kam 500), kam JSON-i mej tvyalnery sxal tipov gan։ Es sax sxalnery brnvum u qcvum en repository-i mej, isk ogtatirojy dranq cuyc e talis ekranin gtnvox FutureBuilder-y՝ ErrorView widget-i mijocov 
+(vortex naev «Krkin porcek» kochaky ka)։

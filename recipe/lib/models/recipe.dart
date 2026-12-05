@@ -1,68 +1,31 @@
 class Recipe {
-  final String id;
+  final int id;
   final String name;
-  final String cuisine;
-  final int cookTimeMinutes;
-  final String difficulty;
+  final String image;
   final double rating;
+  final List<String> ingredients;
+  final List<String> instructions;
 
-  Recipe({
+  const Recipe({
     required this.id,
     required this.name,
-    required this.cuisine,
-    required this.cookTimeMinutes,
-    required this.difficulty,
+    required this.image,
     required this.rating,
+    required this.ingredients,
+    required this.instructions,
   });
-}
 
-final List<Recipe> mockRecipes = [
-  Recipe(
-    id: '1',
-    name: 'Խորոված',
-    cuisine: 'Հայկական',
-    cookTimeMinutes: 45,
-    difficulty: 'Medium',
-    rating: 4.9,
-  ),
-  Recipe(
-    id: '2',
-    name: 'Կեսար աղցան',
-    cuisine: 'Եվրոպական',
-    cookTimeMinutes: 15,
-    difficulty: 'Easy',
-    rating: 4.5,
-  ),
-  Recipe(
-    id: '3',
-    name: 'Կարբոնարա',
-    cuisine: 'Իտալական',
-    cookTimeMinutes: 25,
-    difficulty: 'Medium',
-    rating: 4.7,
-  ),
-  Recipe(
-    id: '4',
-    name: 'Սպաս',
-    cuisine: 'Հայկական',
-    cookTimeMinutes: 30,
-    difficulty: 'Easy',
-    rating: 4.8,
-  ),
-  Recipe(
-    id: '5',
-    name: 'Տակո',
-    cuisine: 'Մեքսիկական',
-    cookTimeMinutes: 20,
-    difficulty: 'Easy',
-    rating: 4.6,
-  ),
-  Recipe(
-    id: '6',
-    name: 'Լազանիա',
-    cuisine: 'Իտալական',
-    cookTimeMinutes: 60,
-    difficulty: 'Medium',
-    rating: 4.9,
-  ),
-];
+  factory Recipe.fromJson(Map<String, dynamic> json) {
+    final rawRating = json['rating'];
+    final parsedRating = rawRating is num ? rawRating.toDouble() : 0.0;
+
+    return Recipe(
+      id: json['id'] as int,
+      name: json['name'] as String? ?? '',
+      image: json['image'] as String? ?? '',
+      rating: parsedRating,
+      ingredients: List<String>.from(json['ingredients'] as List? ?? []),
+      instructions: List<String>.from(json['instructions'] as List? ?? []),
+    );
+  }
+}
